@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAVHI BOI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&family=Sedgwick+Ave+Display&family=Noto+Sans:wght@400;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--w:#fafaf7;--r:#e3170a;--rd:#8f0c04;--g:#cfcfcb;
+  /* ESPACIO: el mismo arriba y abajo de los títulos "música" y "próximos shows" */
+  --esp:clamp(44px,6vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.5 Archivo,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+.band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.sticker{display:block;text-align:center;font:400 clamp(44px,7vw,84px)/1.1 'Sedgwick Ave Display',cursive;color:var(--w);-webkit-text-stroke:2px var(--k);paint-order:stroke;text-shadow:4px 4px 0 var(--k),6px 6px 0 var(--r);margin:0 0 clamp(28px,4vw,48px)}
+/* títulos hechos con tus imágenes (música, próximos, shows) */
+.titulo-img{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:clamp(10px,2vw,24px);margin:0 0 var(--esp)}
+/* "música" y "próximos shows" del mismo tamaño */
+.titulo-img img{display:block;height:clamp(75px,11vw,150px);width:auto;max-width:100%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.portada{position:relative;overflow:hidden;min-height:100svh;background:var(--k);display:grid;place-items:center;padding:8svh 12px}
+/* lluvia de letras BAVHI BOI (estilo Matrix) detrás del reproductor */
+.lluvia{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+/* reproductor rojo, diseño propio */
+.mp{position:relative;z-index:1;width:min(94vw,820px,calc((88svh - 150px)*4/3));background:linear-gradient(#5e0802,#b51208 6%,#e3170a 30%,#a50f06 70%,#4a0602);border:2px solid #1c0200;border-radius:10px 10px 6px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 60px rgba(227,23,10,.18);padding:0 6px 6px;font-family:'Noto Sans',sans-serif;color:#fafaf7}
+.mp-tb{display:flex;align-items:center;gap:10px;padding:8px 4px 7px}
+.mp-ico{width:22px;height:22px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d9d4 60%,#8a8a86);display:grid;place-items:center;box-shadow:0 0 0 2px #2a0300}
+.mp-ico::after{content:"";border-left:8px solid #e3170a;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.mp-tt{flex:1;font-size:clamp(13px,1.8vw,17px);text-shadow:1px 1px 0 rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-ctl{display:flex;gap:4px}
+.mp-ctl i{width:clamp(26px,4vw,40px);height:22px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border-radius:4px;background:linear-gradient(#3a0501,#160100);border:1px solid #6b0a03;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.mp-ctl i.x{background:linear-gradient(#ff4a36,#a50f06)}
+.mp-nav{display:flex;align-items:center;gap:clamp(6px,2vw,18px);background:linear-gradient(#2a0401,#120100);border:1px solid #000;border-bottom:0;border-radius:4px 4px 0 0;padding:6px 8px 0;font-size:clamp(12px,1.9vw,17px)}
+.mp-arr{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;line-height:1;margin-bottom:6px;background:radial-gradient(circle at 40% 30%,#ff7a68,#e3170a 55%,#7a0903);box-shadow:0 0 0 2px #000}
+.mp-arr.dim{opacity:.55}
+/* pestañas: la palabra queda justo en el centro (de alto y de ancho) */
+.mp-tab{display:flex;align-items:center;justify-content:center;align-self:flex-end;line-height:1;height:clamp(34px,4.4vw,42px);padding:0 clamp(8px,2vw,22px);white-space:nowrap;color:#e9e9e4;text-decoration:none;border-radius:5px 5px 0 0}
+a.mp-tab:hover,a.mp-tab:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+.mp-tab.on{background:linear-gradient(#ff5a45,#e3170a 50%,#b51208);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);position:relative}
+.mp-tab.on::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);border-top:3px solid #fff;border-left:3px solid transparent;border-right:3px solid transparent}
+.mp-more{margin-left:auto;padding-bottom:6px;font-weight:700}
+.mp-scr{display:block;line-height:0;background:var(--k);border:2px solid #000;box-shadow:inset 0 0 0 1px #5e0802}
+.mp-scr video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+/* barra roja de abajo (como estaba antes, chiquita) */
+.mp-bar{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);padding:12px 6px 6px;position:relative;background:linear-gradient(#c4140a,#7a0903 45%,#1c0200 46%,#2a0401);margin:0 -6px -6px;border-radius:0 0 5px 5px}
+/* cartelito "Toca para ver" arriba a la derecha del video */
+.mp-scr{position:relative}
+.mp-badge{position:absolute;top:10px;right:10px;z-index:1;background:rgba(0,0,0,.6);color:#fff;font:400 12px/1 'Noto Sans',sans-serif;letter-spacing:.03em;padding:6px 10px;border-radius:4px;pointer-events:none}
+/* todo el reproductor se puede tocar: aparece la manito */
+.mp,.mp *{cursor:pointer}
+.mp-stop{width:44px;height:14px;background:linear-gradient(#cfcfcb,#cfcfcb) center/14px 14px no-repeat;opacity:.8}
+.mp-seg{display:flex;align-items:center;border-radius:20px;background:linear-gradient(#5a5a6a,#20202a);border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.mp-skip{width:clamp(44px,8vw,74px);height:28px;display:grid;place-items:center;font-size:12px;letter-spacing:-2px;color:#fff}
+.mp-play{width:clamp(50px,8vw,64px);aspect-ratio:1;margin:-12px -4px;border-radius:50%;display:grid;place-items:center;text-decoration:none;background:radial-gradient(circle at 50% 22%,#ff8a78,#e3170a 45%,#7a0903);border:3px solid #fafaf7;box-shadow:0 0 0 2px #000,0 4px 14px rgba(227,23,10,.6);transition:transform .15s}
+.mp-play::after{content:"";border-left:clamp(15px,2.4vw,20px) solid #fff;border-top:clamp(9px,1.5vw,12px) solid transparent;border-bottom:clamp(9px,1.5vw,12px) solid transparent;margin-left:5px}
+.mp-play:hover,.mp-play:focus-visible{transform:scale(1.08);outline:none}
+.mp-vol{min-width:44px;display:grid;place-items:center;opacity:.85}
+.vid-error{color:#fafaf7;font:16px/1.4 'Noto Sans',sans-serif;text-align:center;border:2px dashed #fafaf7;padding:20px;margin:0;background:#000}
+@media(max-width:480px){.mp-more{display:none}.mp-tab{padding:0 8px}.mp-arr{width:24px;height:24px;font-size:12px}}
+</style>
+<header class="portada" id="inicio">
+  <canvas class="lluvia" id="lluvia" aria-hidden="true"></canvas>
+  <div class="mp">
+    <div class="mp-tb"><span class="mp-ico" aria-hidden="true"></span><span class="mp-tt">Bavhi último videoclip</span><span class="mp-ctl" aria-hidden="true"><i>&#8211;</i><i>&#9634;</i><i class="x">&#10005;</i></span></div>
+    <nav class="mp-nav" aria-label="Secciones"><span class="mp-arr" aria-hidden="true">&#8592;</span><span class="mp-arr dim" aria-hidden="true">&#8594;</span><span class="mp-tab on">Reproduciendo</span><a class="mp-tab" href="#discos">Música</a><a class="mp-tab" href="#shows">Shows</a><span class="mp-more" aria-hidden="true">&#187;</span></nav>
+    <a class="mp-scr" href="https://www.youtube.com/watch?v=J3XS2FILff8" target="_blank" rel="noopener" aria-label="Ver el video original de Bhavi en YouTube">
+      <span class="mp-badge">Toca para ver</span>
+      <video id="pv" src="portada.mp4" autoplay muted loop playsinline preload="auto" onerror="this.parentNode.outerHTML='<p class=&quot;vid-error&quot;>No se pudo cargar portada.mp4: revisá el nombre, la carpeta y el formato del video.</p>'"></video>
+    </a>
+    <div class="mp-bar">
+      <span class="mp-stop" aria-hidden="true"></span>
+      <span class="mp-seg"><span class="mp-skip" aria-hidden="true">&#9664;&#9664;</span><a class="mp-play" href="https://www.youtube.com/watch?v=J3XS2FILff8" target="_blank" rel="noopener" aria-label="Ver en YouTube"></a><span class="mp-skip" aria-hidden="true">&#9654;&#9654;</span></span>
+      <span class="mp-vol" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fafaf7"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fafaf7" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    </div>
+  </div>
+</header>
+
+<style>
+.discos{background:var(--k);padding-top:var(--esp);padding-bottom:0;overflow:hidden}
+/* CARRUSEL DE DISCOS: --cw es el ancho de cada tarjeta */
+.flow{--cw:clamp(200px,24vw,290px);position:relative;height:calc(var(--cw) + 96px);perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.flow.arrastrando{cursor:grabbing}
+.flow.arrastrando .carta{transition:none}
+.carta{position:absolute;left:50%;top:6px;width:var(--cw);margin-left:calc(var(--cw) / -2);background:#f1f1ee;color:#0a0a0a;border-radius:8px;padding:9px 9px 14px;box-shadow:0 16px 34px rgba(0,0,0,.65);transition:transform .45s cubic-bezier(.2,.75,.25,1),opacity .35s,filter .35s;will-change:transform}
+.carta .tapa{aspect-ratio:1;background:#111;border-radius:4px;overflow:hidden}
+.carta .tapa img,.carta .tapa svg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.carta .nom{margin:12px 4px 0;font:400 clamp(17px,1.9vw,22px)/1.1 Anton,sans-serif;text-align:center;overflow-wrap:anywhere}
+.carta .tip{margin-top:5px;font:400 12px/1 'Noto Sans',sans-serif;text-align:center;letter-spacing:.06em;text-transform:uppercase;color:#6d6d68}
+.carta.centro .tip{color:var(--r)}
+/* barrita de abajo: disco elegido + botón para escuchar */
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;max-width:640px;margin:22px auto 0}
+.nav{width:50px;height:50px;border-radius:50%;border:1px solid #2e2e2e;background:#141414;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.nav svg{width:20px;height:20px;fill:#fafaf7}
+.nav:hover,.nav:focus-visible{background:var(--r);border-color:var(--r);outline:none}
+.ahora{display:flex;align-items:center;gap:12px;min-width:0;background:#141414;border:1px solid #2e2e2e;border-radius:999px;padding:6px;text-decoration:none;color:#fafaf7}
+.ahora .mini{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:#222}
+.ahora .mini img,.ahora .mini svg{display:block;width:100%;height:100%;object-fit:cover}
+.ahora .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ahora .txt b{font:600 15px/1.15 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ahora .txt span{font:400 12px/1 'Noto Sans',sans-serif;color:#a3a39e}
+.ahora .plat{flex:none;display:flex;align-items:center;gap:8px;background:var(--r);border-radius:999px;padding:11px 18px;font:400 17px/1 Anton,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.ahora .plat::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ahora:hover .plat,.ahora:focus-visible .plat{background:#ff2a17}
+.ahora:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+@media(max-width:640px){
+ .flow{--cw:min(62vw,250px)}
+ .ctrl{gap:8px}
+ .nav{width:42px;height:42px}
+ .ahora .txt span{display:none}
+ .ahora .plat{padding:10px 13px;font-size:15px}
+}
+</style>
+<section class="band discos" id="discos">
+  <div class="wrap">
+    <h2 class="sticker titulo-img grande"><img class="ti" data-nombres="música,musica,Música,Musica" alt="Música"></h2>
+    <div class="flow" id="flow" tabindex="0" aria-label="Discos: deslizá o usá las flechas para ver cada uno"></div>
+    <div class="ctrl">
+      <button type="button" class="nav" id="ant" aria-label="Disco anterior"><svg viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+      <a class="ahora" id="ahora" target="_blank" rel="noopener"><span class="mini" id="mini"></span><span class="txt"><b id="atit"></b><span id="asub"></span></span><span class="plat" id="aplat"></span></a>
+      <button type="button" class="nav" id="sig" aria-label="Disco siguiente"><svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.shows{background:#000;overflow:hidden;padding-top:var(--esp)}
+/* fondo de shows: degradé negro a rojo con curvas tipo mapa, hecho de rayitas */
+.shows .mapa{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.shows .wrap{z-index:1}
+/* fundido: arriba bien negro y de a poco aparece el rojo, sin corte */
+.shows .fundido{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#000 0,#000 8%,rgba(0,0,0,.85) 20%,rgba(0,0,0,.55) 35%,rgba(0,0,0,.2) 52%,transparent 68%)}
+.tix{display:grid;gap:22px;max-width:780px;margin:0 auto}
+.tk{display:grid;grid-template-columns:clamp(96px,22%,190px) minmax(0,1fr) clamp(92px,16%,130px);background:var(--w);color:var(--k);border-radius:10px;box-shadow:0 10px 0 rgba(0,0,0,.25);position:relative}
+.tk .im{margin:8px;border-radius:8px;overflow:hidden;border:3px solid var(--k);position:relative;min-height:120px}
+.tk .im svg{position:absolute;inset:0;width:100%;height:100%}
+.tk .inf{padding:18px 18px 18px 20px;border-left:4px dotted var(--k);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tk .inf .c{font:400 clamp(20px,2.6vw,28px)/1.05 'Archivo Black',sans-serif;text-transform:uppercase}
+.tk .inf .v{font-weight:600}
+.tk .inf .h{font:13px/1.2 'Noto Sans',sans-serif;opacity:.75}
+.buy{align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--r);color:var(--w);text-decoration:none;font:800 14px/1 Archivo;border-radius:6px;white-space:nowrap}
+.buy:hover,.buy:focus-visible{background:var(--k);outline:none}
+.tk .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border-left:4px dotted #b9b9b4;text-align:center}
+.tk .dt .m{font:700 clamp(12px,1.5vw,17px)/1.1 Archivo,sans-serif;color:var(--r);text-transform:uppercase;margin-bottom:4px}
+.tk .dt .d{font:800 clamp(52px,7vw,76px)/.95 Archivo,sans-serif}
+.tk .dt .y{font:600 14px/1 Archivo,sans-serif}
+.tk::before,.tk::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#000;right:clamp(92px,16%,130px);transform:translateX(50%)}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk.empty{grid-template-columns:1fr;padding:36px 24px;text-align:center;font:400 clamp(20px,3vw,30px)/1.2 'Archivo Black',sans-serif}
+.tk.empty::before,.tk.empty::after{display:none}
+@media(max-width:560px){.tk{grid-template-columns:minmax(0,1fr) 84px}.tk .im{display:none}.tk .inf{border-left:0}.tk::before,.tk::after{right:84px}}
+.foot{background:var(--k);text-align:center;padding:26px max(5vw,16px);font:400 16px/1.3 'Archivo Black',sans-serif;letter-spacing:.04em}
+</style>
+<section class="band shows" id="shows">
+  <canvas class="mapa" id="mapa" aria-hidden="true"></canvas>
+  <div class="fundido" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="sticker titulo-img"><img class="ti" data-nombres="próximos,proximos,Próximos,Proximos" alt="Próximos"><img class="ti" data-nombres="shows,Shows" alt="shows"></h2>
+    <div class="tix" id="tix"></div>
+  </div>
+</section>
+
+<footer class="foot">© 2026 · BAVHI BOI</footer>
+
+<script>
+{
+/* ====== EDITÁ ACÁ ====== */
+/* Discos, del más nuevo al más viejo.
+   img = nombre del archivo de la portada (sin la extensión; sirve .jpg, .jpeg, .png o .webp).
+   Si un disco no tiene img, se muestra una portada dibujada.
+   Poné solo las plataformas donde está cada disco: si un disco no tiene "untitled", ese botón no aparece. */
+const albums = [
+  /* últimos dos: solo en Untitled (poné el link de cada uno) */
+  {title:"HOLA???? EXISTE EL AMOR???", type:"Álbum", img:"holaexisteelamor", untitled:"https://untitled.stream/"},
+  {title:"Joni: las crónicas de Tanat", type:"Álbum", img:"jonicronicastanat", untitled:"https://untitled.stream/"},
+  /* anteriores: en Spotify */
+  {title:"No te enamores de un artista", type:"Álbum", year:2025, tracks:12, img:"noteenamores", spotify:"https://open.spotify.com/search/Bhavi%20No%20te%20enamores%20de%20un%20artista"},
+  {title:"Bhavilonia", type:"Álbum", year:2025, tracks:14, img:"bavhilonia", spotify:"https://open.spotify.com/search/Bhavi%20Bhavilonia"},
+  {title:"Abducción", type:"EP", year:2023,img:"abduccion", spotify:"https://open.spotify.com/search/Bhavi%20Abducci%C3%B3n"},
+  {title:"Pochoclos", type:"Álbum", year:2022, tracks:17, img:"pochoclo", spotify:"https://open.spotify.com/search/Bhavi%20Pochoclos"},
+  {title:"Cinema", type:"Álbum", year:2021, tracks:17,img:"cinema", spotify:"https://open.spotify.com/search/Bhavi%20Cinema"},
+  {title:"Butakas", type:"EP", year:2020, img:"butakas", spotify:"https://open.spotify.com/search/Bhavi%20Butakas"}
+];
+const shows = [
+  {date:"2027-01-17", time:"21:00", city:"Buenos Aires", venue:"Niceto Club", url:"https://example.com/tickets"},
+  {date:"2027-02-07", time:"22:00", city:"Rosario", venue:"Distrito Sie7e", url:"https://example.com/tickets"},
+  {date:"2027-03-14", time:"21:30", city:"Córdoba", venue:"Club Paraguay", url:"https://example.com/tickets"}
+];
+
+/* VIDEOCLIP: a dónde lleva tocar el reproductor de la portada (YouTube de Bhavi) */
+const videoclip = "https://www.youtube.com/watch?v=J3XS2FILff8";
+
+/* FONDO DE LA PORTADA: LLUVIA DE LETRAS
+   texto     = lo que se lee en cada columna, de arriba a abajo
+   color     = color de las letras (gris "#9d9d9d" o rojo "#e3170a")
+   tamano    = tamaño de las letras en píxeles
+   velocidad = 1 normal, 0.5 más lento, 2 más rápido */
+const lluvia = {texto:"BAVHI BOI", color:"#e3170a", tamano:18, velocidad:1};
+/* ======================= */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K="#0a0a0a",W="#fafaf7",R="#e3170a";
+let gid=0;
+const grain=()=>{const id='g'+(gid++);return [`<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0"/></filter>`,id]};
+
+/* reproductor: tocar en cualquier parte abre el videoclip (menos las pestañas Música y Shows) */
+{
+  const mp=document.querySelector('.mp');
+  mp.querySelectorAll('.mp-scr,.mp-play').forEach(a=>a.href=videoclip);
+  mp.addEventListener('click',e=>{if(e.target.closest('a'))return;window.open(videoclip,'_blank','noopener')});
+}
+
+/* lluvia de letras (de acá para abajo no hace falta tocar nada) */
+{
+  const cv=document.getElementById('lluvia'),ctx=cv.getContext('2d');
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const letras=lluvia.texto.split('');
+  let W,H,fs,gotas,last=0;
+  const nueva=()=>({y:-Math.random()*30,v:.35+Math.random()*.75,o:Math.floor(Math.random()*letras.length),a:.35+Math.random()*.65});
+  const paso=()=>{
+    ctx.fillStyle='rgba(0,0,0,.09)';ctx.fillRect(0,0,W,H);
+    ctx.font=`700 ${fs}px "Courier Prime",monospace`;ctx.textBaseline='top';
+    gotas.forEach((g,i)=>{
+      const fila=Math.floor(g.y),x=i*fs*1.15,y=fila*fs*1.1;
+      const ch=letras[((fila+g.o)%letras.length+letras.length)%letras.length];
+      if(fila>=0&&ch!==' '){
+        ctx.globalAlpha=g.a;ctx.fillStyle=lluvia.color;ctx.fillText(ch,x,y);
+        if(Math.random()<.004){ctx.globalAlpha=.3;ctx.fillRect(x-2,y,fs+4,fs)}
+      }
+      g.y+=g.v*lluvia.velocidad;
+      if(y>H&&Math.random()>.96)Object.assign(g,nueva());
+    });
+    ctx.globalAlpha=1;
+  };
+  const iniciar=()=>{
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    fs=lluvia.tamano;
+    gotas=Array.from({length:Math.ceil(W/(fs*1.15))},()=>{const g=nueva();g.y=Math.random()*H/fs;return g});
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    for(let i=0;i<60;i++)paso();
+  };
+  const loop=t=>{if(t-last>55){paso();last=t}requestAnimationFrame(loop)};
+  iniciar();addEventListener('resize',iniciar);
+  /* cuando termina de cargar la letra de Google, arranca de nuevo con esa letra */
+  if(document.fonts)document.fonts.load('700 18px "Courier Prime"').then(iniciar);
+  if(!quieto)requestAnimationFrame(loop);
+}
+
+/* imágenes de muestra para las entradas */
+const crowd=(y,f,n=20,s=1)=>Array.from({length:n},(_,i)=>{const x=i*(480/n)+((i*7)%9),h=y+((i*13)%16);return `<circle cx="${x}" cy="${h}" r="${11*s}" fill="${f}"/><rect x="${x-15*s}" y="${h+10*s}" width="${30*s}" height="90" rx="12" fill="${f}"/>`}).join('');
+const scenes=[
+  ()=>`<rect width="480" height="270" fill="#bdbdb8"/><rect x="0" y="0" width="160" height="270" fill="#8e8e89"/><rect x="330" y="20" width="150" height="250" fill="#a4a49f"/>${Array.from({length:5},(_,i)=>`<rect x="350" y="${40+i*40}" width="110" height="22" fill="#6f6f6a"/>`).join('')}<g fill="${K}"><circle cx="240" cy="120" r="62"/><path d="M130 270c0-100 220-100 220 0z"/></g><path d="M180 78c20-40 100-40 120 0z" fill="${R}"/><path d="M180 78h120" stroke="${W}" stroke-width="6"/><path d="M200 230l40 30 40-30" fill="none" stroke="${W}" stroke-width="5" stroke-dasharray="3 6"/>`,
+  ()=>`<rect width="480" height="270" fill="${K}"/><g fill="${W}" opacity=".2"><path d="M110 0L40 270h140z"/><path d="M370 0l-50 270h140z"/></g><g fill="${W}"><circle cx="240" cy="110" r="22"/><path d="M212 136h56l12 100h-80z"/><path d="M264 146l52-60 9 7-50 64z"/></g><circle cx="320" cy="84" r="6" fill="${R}"/>${crowd(226,'#050505')}`,
+  ()=>`<rect width="480" height="270" fill="#2a2a2a"/><rect y="190" width="480" height="80" fill="#151515"/><path d="M40 200h150l30-40h90l40 40h90v40H40z" fill="${W}"/><circle cx="110" cy="240" r="22" fill="${K}" stroke="${W}" stroke-width="5"/><circle cx="350" cy="240" r="22" fill="${K}" stroke="${W}" stroke-width="5"/><rect x="380" y="206" width="20" height="10" fill="${R}"/>${Array.from({length:8},(_,i)=>`<rect x="${i*60}" y="${20+(i%3)*18}" width="40" height="${150-(i%3)*18}" fill="#3c3c3c"/>`).join('')}`,
+  ()=>`<rect width="480" height="270" fill="#1c1c1c"/><g fill="${W}"><rect x="200" y="40" width="80" height="140" rx="40"/><rect x="233" y="180" width="14" height="90"/></g><g stroke="#1c1c1c" stroke-width="3">${[66,82,98,114,130,146].map(y=>`<path d="M205 ${y}h70"/>`).join('')}</g><circle cx="360" cy="110" r="54" fill="none" stroke="${W}" stroke-opacity=".5" stroke-width="3"/><circle cx="40" cy="40" r="9" fill="${R}"/>`
+];
+const shot=i=>{const[f,id]=grain();return `<svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${f}</defs>${scenes[i%scenes.length]()}<rect width="480" height="270" filter="url(#${id})"/></svg>`};
+
+/* portadas dibujadas, para los discos que no tienen imagen */
+const lines=(t,max)=>{const out=[];let cur='';for(const w of t.split(' ')){if(cur&&(cur+' '+w).length>max){out.push(cur);cur=w}else cur=cur?cur+' '+w:w}if(cur)out.push(cur);return out};
+const txt=(t,x,y,size,fill,font,max,anchor='start')=>lines(t,max).map((l,i)=>`<text x="${x}" y="${y+i*size*1.02}" font-family="${font}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${l}</text>`).join('');
+const art=[
+  t=>`<rect width="200" height="200" fill="${W}"/><g transform="rotate(-6 100 100)">${txt(t,100,82,30,K,'Sedgwick Ave Display',11,'middle')}</g><circle cx="168" cy="32" r="9" fill="${R}"/>`,
+  t=>`<rect width="200" height="200" fill="${K}"/><circle cx="100" cy="76" r="48" fill="none" stroke="${W}" stroke-width="3"/><circle cx="100" cy="76" r="24" fill="${W}"/><circle cx="100" cy="76" r="5" fill="${R}"/>${txt(t,14,152,17,W,'Anton',18)}`,
+  t=>`<rect width="200" height="200" fill="${R}"/>${txt(t,14,52,34,W,'Anton',10)}<rect x="14" y="176" width="60" height="6" fill="${K}"/>`,
+  t=>`<rect width="200" height="200" fill="#1a1a1a"/>${[0,1,2,3,4].map(i=>`<path d="M${-20+i*10} ${175-i*16}c50-40 90 30 240-20" fill="none" stroke="${W}" stroke-opacity="${.9-i*.15}" stroke-width="5"/>`).join('')}${txt(t,16,42,28,W,'Sedgwick Ave Display',12)}`,
+  t=>`<rect width="200" height="200" fill="${W}"/><path d="M0 200L70 90l40 60 30-35 60 85z" fill="${K}"/>${txt(t,16,38,24,K,'Anton',12)}<circle cx="176" cy="26" r="7" fill="${R}"/>`,
+  t=>`<rect width="200" height="200" fill="${K}"/>${Array.from({length:7},(_,i)=>`<rect x="${20+i*24}" y="${80+((i*37)%50)}" width="12" height="${120-((i*37)%50)}" fill="${i==3?R:W}"/>`).join('')}${txt(t,14,32,22,W,'Anton',14)}`
+];
+const dibujo=i=>{const[f,id]=grain();return `<svg viewBox="0 0 200 200" role="img" aria-label="Portada de ${esc(albums[i].title)}"><defs>${f}</defs>${art[i%art.length](esc(albums[i].title).toUpperCase())}<rect width="200" height="200" filter="url(#${id})"/></svg>`};
+
+/* portada real: prueba .jpg, .jpeg, .png y .webp; si no encuentra ninguna, usa la dibujada */
+const EXT=['jpg','jpeg','png','webp','JPG','PNG'];
+/* títulos: busca tu imagen con cualquier extensión; si no la encuentra, deja la palabra escrita */
+document.querySelectorAll('img.ti').forEach(img=>{
+  const prueba=[];img.dataset.nombres.split(',').forEach(n=>EXT.forEach(e=>prueba.push(n+'.'+e)));
+  let k=0;
+  img.onerror=()=>{k++;if(k<prueba.length)img.src=prueba[k];else img.replaceWith(document.createTextNode(img.alt))};
+  img.src=prueba[0];
+});
+/* pone la portada del disco i adentro de un elemento (prueba las extensiones) */
+const portadaEn=(el,i)=>{
+  const a=albums[i];
+  if(!a.img){el.innerHTML=dibujo(i);return}
+  const img=new Image();let n=0;
+  img.alt=`Portada de ${a.title}`;img.draggable=false;
+  img.onerror=()=>{n++;if(n<EXT.length)img.src=`${a.img}.${EXT[n]}`;else el.innerHTML=dibujo(i)};
+  img.src=`${a.img}.${EXT[0]}`;
+  el.replaceChildren(img);
+};
+
+/* CARRUSEL: deslizás y vas viendo cada disco */
+const flow=document.getElementById('flow');
+flow.innerHTML=albums.map((a,i)=>`<div class="carta" data-i="${i}"><div class="tapa"></div><div class="nom">${esc(a.title)}</div><div class="tip">${esc(a.type)}${a.year?' · '+a.year:''}</div></div>`).join('');
+const cartas=[...flow.querySelectorAll('.carta')];
+cartas.forEach((c,i)=>portadaEn(c.querySelector('.tapa'),i));
+let sel=0,arrastre=0;
+const link=a=>a.untitled||a.spotify||'#';
+const dibujar=()=>{
+  const cw=cartas[0].offsetWidth,pos=sel+arrastre;
+  cartas.forEach((c,i)=>{
+    const d=i-pos,ad=Math.abs(d),sg=Math.sign(d);
+    const x=sg*(cw*.62*Math.min(ad,1)+cw*.4*Math.max(ad-1,0));
+    const esc_=1-Math.min(ad,3)*.13;
+    const giro=-sg*Math.min(ad,1)*14;
+    c.style.transform=`translateX(${x}px) scale(${esc_}) rotateY(${giro}deg)`;
+    c.style.zIndex=String(100-Math.round(ad*10));
+    c.style.opacity=ad>2.6?'0':'1';
+    c.style.filter=`brightness(${1-Math.min(ad,2)*.24})`;
+    c.classList.toggle('centro',Math.round(pos)===i);
+  });
+};
+const ahora=document.getElementById('ahora');
+const ir=i=>{
+  sel=Math.max(0,Math.min(albums.length-1,i));arrastre=0;dibujar();
+  const a=albums[sel],plat=a.untitled?'Untitled':'Spotify';
+  ahora.href=link(a);
+  ahora.setAttribute('aria-label',`Escuchar ${a.title} en ${plat}`);
+  document.getElementById('atit').textContent=a.title;
+  document.getElementById('asub').textContent=`${a.type}${a.year?' · '+a.year:''} · ${sel+1} de ${albums.length}`;
+  document.getElementById('aplat').textContent=plat;
+  portadaEn(document.getElementById('mini'),sel);
+};
+document.getElementById('ant').onclick=()=>ir(sel-1);
+document.getElementById('sig').onclick=()=>ir(sel+1);
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(sel-1)}if(e.key==='ArrowRight'){e.preventDefault();ir(sel+1)}if(e.key==='Enter')window.open(link(albums[sel]),'_blank','noopener')});
+/* arrastrar con el dedo o el mouse */
+let x0=null,movio=0;
+flow.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;movio=0;flow.classList.add('arrastrando')});
+addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0;movio=Math.max(movio,Math.abs(dx));arrastre=Math.max(-sel-.4,Math.min(albums.length-1-sel+.4,-dx/(cartas[0].offsetWidth*.62)));dibujar()});
+addEventListener('pointerup',e=>{
+  if(x0===null)return;x0=null;flow.classList.remove('arrastrando');
+  if(movio<6){
+    /* toque sin arrastrar: la del medio abre el disco, las de los costados vienen al medio */
+    arrastre=0;const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.carta');
+    if(c){const i=+c.dataset.i;if(i===sel)window.open(link(albums[i]),'_blank','noopener');else ir(i)}
+    dibujar();return;
+  }
+  ir(Math.round(sel+arrastre));
+});
+addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;flow.classList.remove('arrastrando');ir(Math.round(sel+arrastre))});
+/* ruedita/trackpad de costado */
+let acum=0;flow.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();acum+=e.deltaX;if(Math.abs(acum)>60){ir(sel+Math.sign(acum));acum=0}},{passive:false});
+addEventListener('resize',dibujar);
+ir(0);
+
+/* fondo de la parte de shows (de acá para abajo no hace falta tocar nada) */
+{
+  const cv=document.getElementById('mapa'),ctx=cv.getContext('2d');
+  /* ruido suave para las curvas */
+  let s=21;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const N=64,tabla=Array.from({length:N*N},rnd);
+  const val=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+    const g=(a,b)=>tabla[((b%N+N)%N)*N+((a%N+N)%N)];
+    return (g(xi,yi)*(1-u)+g(xi+1,yi)*u)*(1-v)+(g(xi,yi+1)*(1-u)+g(xi+1,yi+1)*u)*v};
+  const ruido=(x,y)=>val(x,y)*.55+val(x*2.1,y*2.1)*.3+val(x*4.3,y*4.3)*.15;
+  /* colores: negro arriba, rojo de la página abajo */
+  const paleta=[[0,[8,6,6]],[.35,[55,8,6]],[.6,[143,12,4]],[.82,[227,23,10]],[1,[255,70,50]]];
+  const color=t=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<paleta.length;i++){const[a,c1]=paleta[i-1],[b,c2]=paleta[i];if(t<=b){const k=(t-a)/(b-a);return c1.map((c,j)=>Math.round(c+(c2[j]-c)*k))}}return paleta[paleta.length-1][1]};
+  const dibujar=()=>{
+    const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    const paso=5;ctx.lineWidth=1.1;ctx.lineCap='round';
+    for(let y=0;y<H;y+=paso)for(let x=0;x<W;x+=paso){
+      const n=ruido(x/230,y/230);
+      const t=y/H*.95+(n-.5)*.6+.06;
+      let[r,g,b]=color(t);
+      /* curvas oscuras tipo mapa */
+      const banda=((n*7+y/H*1.5)%1+1)%1;
+      const k=banda<.09?.35:1;
+      ctx.fillStyle=`rgb(${r*.55*k|0},${g*.55*k|0},${b*.55*k|0})`;ctx.fillRect(x,y,paso,paso);
+      ctx.strokeStyle=`rgb(${Math.min(255,r*1.2*k)|0},${Math.min(255,g*1.25*k+18)|0},${Math.min(255,b*1.2*k)|0})`;
+      ctx.beginPath();ctx.moveTo(x+2,y+paso-2);ctx.lineTo(x+paso-2,y+2);ctx.stroke();
+    }
+  };
+  /* se vuelve a dibujar cuando cambia el tamaño de la sección (por ejemplo al cargar las entradas) */
+  let to,ultimo='';new ResizeObserver(()=>{const k=cv.clientWidth+'x'+cv.clientHeight;if(k===ultimo)return;ultimo=k;clearTimeout(to);to=setTimeout(dibujar,60)}).observe(cv);
+}
+
+/* entradas de shows */
+const M=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const next=shows.filter(s=>s.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+document.getElementById('tix').innerHTML=next.length?next.map((s,i)=>{const[y,m,d]=s.date.split('-');return `
+  <article class="tk">
+    <div class="im">${shot(i+1)}</div>
+    <div class="inf"><span class="c">${esc(s.city)}</span><span class="v">${esc(s.venue)}</span><span class="h">Puertas ${esc(s.time)} h · Admisión general</span>
+      <a class="buy" href="${esc(s.url)}" target="_blank" rel="noopener">COMPRAR TICKETS</a></div>
+    <div class="dt"><span class="m">${M[+m-1]}</span><span class="d">${esc(+d)}</span><span class="y">${esc(y)}</span></div>
+  </article>`}).join(''):`<div class="tk empty">No hay ningún show programado por ahora</div>`;
+}
+</script>
+</body>
+</html>
